@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html data-page-node-id="rKTupGBvzallJBFz4GOWBD" lang="zh-CN"><head data-page-node-id="xFrX7DcfB3YtS7XWaIi7eI">
+<meta data-page-node-id="vdMunSkn3PfCUKIyGdMr27" charset="utf-8">
+<meta data-page-node-id="2pxHt8FptQmyeHXboyYVgi" name="viewport" content="width=device-width,initial-scale=1">
+<title data-page-node-id="6PeVcVTZyZnxsrlHqRQUbg" data-pnid-children="LbDJj2Aik4nCEQwUhGGNm1">六度分隔关系图 与 本体三层理解</title>
+<style data-page-node-id="WhNoVfYIbmKsBjBBPs5YP6" data-pnid-children="73Q4nLdiSzwmL5H3c2DNVA">
+:root{
+  --ink:#121A26;--ink2:#3C4759;--muted:#5F6B7E;--line:#DFE5F0;
+  --blue:#2B5CE6;--red:#C8102E;--gold:#B07E17;--wash:#F5F8FD;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#E9EEF7;color:var(--ink);
+  font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif;
+  font-size:14px;line-height:1.9;-webkit-font-smoothing:antialiased;
+}
+.paper{max-width:880px;margin:36px auto;background:#fff;padding:66px 74px 56px;
+  box-shadow:0 10px 44px rgba(18,26,38,.09);border-radius:3px}
+
+h1,h2,h3,h4,.eyebrow,.meta,.chain,th,figcaption,.foot,.tag{
+  font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+}
+
+.eyebrow{font-size:11.5px;letter-spacing:3px;color:var(--blue);margin:0 0 20px;font-weight:500}
+h1{font-size:29px;line-height:1.4;margin:0 0 16px;font-weight:600;letter-spacing:-.2px}
+.meta{font-size:12.5px;color:var(--muted);line-height:1.9;letter-spacing:.2px}
+.lead{font-size:14px;line-height:1.95;color:var(--ink2);margin:26px 0 0;text-align:justify}
+hr.sep{height:1px;background:var(--line);border:0;margin:32px 0}
+
+h2.part{font-size:12px;letter-spacing:2.5px;color:var(--blue);font-weight:600;
+  border-bottom:1.5px solid var(--blue);padding-bottom:9px;margin:50px 0 24px}
+h3{font-size:17.5px;font-weight:600;margin:36px 0 10px;line-height:1.5}
+h4{font-size:14px;font-weight:600;margin:24px 0 8px;color:var(--ink)}
+
+p.b{font-size:14px;line-height:1.95;margin:0 0 15px;text-align:justify;text-indent:2em}
+p.note{font-size:12.5px;line-height:1.9;color:var(--muted);margin:0 0 14px;text-indent:0}
+p.sub{font-size:13.5px;line-height:1.9;margin:0 0 8px;text-indent:0;font-weight:600}
+
+.chain{font-size:12.5px;background:var(--wash);border-left:3px solid var(--blue);
+  padding:11px 15px;margin:12px 0 18px;color:var(--ink2);line-height:1.8;border-radius:0 6px 6px 0}
+
+figure{margin:0 0 22px;page-break-inside:avoid;break-inside:avoid}
+.blip{overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff}
+figure img{width:100%;display:block}
+figcaption{font-size:11.5px;color:var(--muted);margin-top:9px;text-align:center;letter-spacing:.2px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 20px;
+  page-break-inside:avoid;break-inside:avoid}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+th{background:#F2F6FD;font-weight:600;font-size:12px;color:var(--ink)}
+td.c,th.c{text-align:center;white-space:nowrap}
+td b{color:var(--blue)}
+tr.hi td{background:#FBFCFE}
+
+ul.pts{list-style:none;padding:0;margin:4px 0 20px}
+ul.pts li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.9;margin-bottom:9px;text-align:justify}
+ul.pts li::before{content:"";position:absolute;left:1px;top:11px;width:5px;height:5px;
+  border-radius:50%;background:var(--blue)}
+
+ol.num{list-style:none;counter-reset:n;padding:0;margin:4px 0 20px}
+ol.num li{counter-increment:n;position:relative;padding-left:26px;font-size:13.5px;
+  line-height:1.9;margin-bottom:11px;text-align:justify}
+ol.num li::before{content:counter(n);position:absolute;left:0;top:3px;width:18px;height:18px;
+  border-radius:50%;background:var(--wash);color:var(--blue);font-size:11px;font-weight:600;
+  line-height:18px;text-align:center;font-family:"Segoe UI",sans-serif}
+
+.box{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0 22px;
+  background:#FCFDFF;page-break-inside:avoid;break-inside:avoid}
+.box .tag{font-size:10.5px;letter-spacing:2px;color:var(--gold);font-weight:600;margin-bottom:7px}
+.box p{font-size:13px;line-height:1.9;margin:0;color:var(--ink2);text-align:justify}
+
+.refs p{font-size:12px;line-height:1.85;margin:0 0 7px;padding-left:2.4em;text-indent:-2.4em;color:var(--ink2)}
+h4.refh{font-size:13px;letter-spacing:1px;color:var(--muted);font-weight:600;
+  border-top:1px solid var(--line);padding-top:16px;margin-top:34px}
+
+.foot{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);line-height:1.9}
+
+@page{size:A4;margin:17mm 16mm}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .paper{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0}
+  h3{page-break-after:avoid;break-after:avoid}
+  h2.part{margin-top:30px}
+  a{color:inherit;text-decoration:none}
+}
+@media (max-width:760px){
+  .paper{padding:34px 22px;margin:0;border-radius:0;box-shadow:none}
+  h1{font-size:23px}
+}
+</style>
+</head>
+
+<body></body></html>
